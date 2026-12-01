@@ -1,8 +1,212 @@
+:root {
+	--marine: #0d2b45;
+	--ocean: #1d70a2;
+	--ecume: #f0f7fa;
+	--or: #e8b04b;
+	--rouge: #d64545;
+	--texte: #1f2933;
+}
+
+* {
+	margin: 0;
+	box-sizing: border-box;
+}
+
 body {
-      background-image: url("chemin/vers/votre-image.jpg");
-      background-size: cover;       /* Adapte l'image à tout l'écran */
-      background-position: center;  /* Centre l'image */
-      background-repeat: no-repeat; /* Évite que l'image se répète */
-      background-attachment: fixed; /* Fixe l'image lors du défilement (optionnel) */
-      
-    }
+	background-color: var(--ecume);
+	color: var(--texte);
+	font-family: "Nunito Sans", sans-serif;
+	line-height: 1.7;
+}
+
+h1, h2, h3 {
+	font-family: "Baloo 2", sans-serif;
+	line-height: 1.2;
+}
+
+.souligne {
+	text-decoration: underline;
+	text-decoration-color: var(--rouge);
+	text-decoration-thickness: 3px;
+	text-underline-offset: 6px;
+}
+
+.header {
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 10;
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	padding: 0.75rem 1.5rem;
+}
+
+.logo {
+	justify-self: start;
+	display: flex;
+	align-items: center;
+}
+
+.logo img {
+	height: 48px;
+	width: auto;
+	display: block;
+}
+
+.nav {
+	justify-self: center;
+	display: flex;
+	gap: 2rem;
+}
+
+.nav a {
+	text-decoration: none;
+	color: #ffffff;
+	font-weight: 700;
+	padding: 0.25rem 0;
+	border-bottom: 2px solid transparent;
+	transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.nav a:hover {
+	color: var(--or);
+	border-bottom-color: var(--or);
+}
+
+.header-right {
+	justify-self: end;
+	width: 48px;
+}
+
+.hero {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 1.25rem;
+	padding: 6rem 1.5rem 3rem;
+	background: linear-gradient(160deg, var(--marine) 0%, var(--ocean) 70%, #2f89bd 100%);
+}
+
+.hero-fanion {
+	width: min(320px, 60vw);
+	height: auto;
+	border-radius: 12px;
+	box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.hero-titre {
+	font-size: clamp(3rem, 8vw, 5.5rem);
+	font-weight: 800;
+	color: #ffffff;
+	text-decoration: underline;
+	text-decoration-color: var(--rouge);
+	text-decoration-thickness: 4px;
+	text-underline-offset: 12px;
+}
+
+.hero-devise {
+	font-size: 1.35rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	color: var(--or);
+}
+
+.bienvenue {
+	max-width: 60rem;
+	margin: 0 auto;
+	padding: 4rem 1.5rem 1rem;
+	text-align: center;
+}
+
+.bienvenue h2 {
+	font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+	color: var(--marine);
+}
+
+.blason {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 2rem 1.5rem;
+	display: grid;
+	grid-template-columns: 1.2fr 1fr;
+	align-items: center;
+	gap: 2rem;
+}
+
+.blason p {
+	font-size: 1.05rem;
+}
+
+.fanion-box img {
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
+	box-shadow: 0 12px 30px rgba(13, 43, 69, 0.25);
+}
+
+.milandre {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 1rem 1.5rem 3rem;
+}
+
+.milandre h3 {
+	font-size: clamp(1.4rem, 3vw, 2rem);
+	color: var(--marine);
+	margin-bottom: 1.25rem;
+}
+
+.milandre p {
+	margin-bottom: 1rem;
+}
+
+.teasers {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem;
+	max-width: 60rem;
+	margin: 0 auto;
+	padding: 0 1.5rem 4rem;
+}
+
+.teaser {
+	display: block;
+	padding: 2rem;
+	border-radius: 14px;
+	text-decoration: none;
+	color: #ffffff;
+	font-weight: 700;
+	font-size: 1.15rem;
+	background: linear-gradient(160deg, var(--ocean), var(--marine));
+	box-shadow: 0 10px 25px rgba(13, 43, 69, 0.25);
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teaser:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 16px 35px rgba(13, 43, 69, 0.35);
+}
+
+.teaser .souligne {
+	text-decoration-color: var(--or);
+}
+
+@media (max-width: 720px) {
+	.blason {
+		grid-template-columns: 1fr;
+	}
+
+	.teasers {
+		grid-template-columns: 1fr;
+	}
+
+	.nav {
+		gap: 1rem;
+		font-size: 0.85rem;
+	}
+}

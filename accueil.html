@@ -4,47 +4,59 @@
 		<meta charset="utf-8">
 		<title>Site du Milandre - Accueil</title>
 		<link rel="stylesheet" href="accueil.css">
-		<link rel="icon" href="favicon.ico" type="image/x-icon>
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+		<link rel="icon" href="file.ico" type="image/x-icon">
 		<meta name="description" content="Bienvenue sur le site officiel de l'équipage du Milandre">
 	</head>
 	<body>
 		<header class="header">
-			<a href="accueil.html" class="logo">
-				<img src="file.ico">
+			<a href="accueil.html" class="logo" aria-label="Retour à l'accueil">
+				<img src="file.ico" alt="Accueil">
 			</a>
-			<nav>
+			<nav class="nav">
 				<a href="accueil.html">Accueil</a>
 				<a href="histoire.html">Histoire</a>
 				<a href="décorations.html">Accomplissements</a>
 				<a href="camps.html">Camps</a>
 				<a href="groupe21emarine.xxxxxx.xxx">Site du groupe</a>
 			</nav>
+			<div class="header-right"></div>
 		</header>
-		<div class="top">
-			<h1>Milandre</h1>
-			<p class="devise">- Sincère et ardent ! -</p>
-		</div>
-		<div class="">
-			<h2>Bienvenue sur le site officiel de l'équipage du Milandre</h2>
-		</div>
-		<div class="blason">
+
+		<section class="hero">
+			<img class="hero-fanion" src="fanion.png" alt="Fanion du Milandre">
+			<h1 class="hero-titre">Milandre</h1>
+			<p class="hero-devise">- Sincère et ardent ! -</p>
+		</section>
+
+		<section class="bienvenue">
+			<h2>Bienvenue sur le site officiel de <span class="souligne">l'équipage du Milandre</span></h2>
+		</section>
+
+		<section class="blason">
 			<p>
 				Le fanion du Milandre, accroché sur le staff depuis 2007. Un nouveau staff a été fabriqué par le CE de l'année 2026-2027, Loys Dhellemes
 			</p>
 			<div class="fanion-box">
-				<img src="fanion.png">
+				<img src="fanion.png" alt="Fanion du Milandre sur son staff">
 			</div>
-		</div>
-		<div class="milandre">
-			<h3>Qu'est- ce que le milandre, cet animal méconnu ?</h3>
+		</section>
+
+		<section class="milandre">
+			<h3>Qu'est-ce que le milandre, <span class="souligne">cet animal méconnu</span> ?</h3>
 			<p>Le milandre, aussi appelé requin-hâ, est un élégant requin à la silhouette fine et gris cendré, reconnaissable à son museau allongé. Loin d'être un géant des mers, il affiche une taille moyenne comparable à celle d'un humain adulte. Grand voyageur, il parcourt les eaux tempérées du globe, capable de passer des abords des côtes aux grandes profondeurs, où ce fin chasseur se régale principalement de poissons, de calmars et de crustacés.</p>
 			<p>Fait étonnant, ce squale possède une longévité remarquable de plusieurs décennies et met au monde des petits déjà complètement autonomes. Malgré son allure de prédateur agile, il reste un animal paisible et totalement inoffensif pour l'homme. Victime de la pêche intensive par le passé, ce précieux gardien de l'équilibre marin est aujourd'hui une espèce menacée et strictement protégée en Europe.</p>
-		<div class="histoire">
-			<p>Découvrez l'histoire de l'équipage du Milandre</p>
-		</div>
-		<div class="accomplissements">
-			<p>Découvrez les réussites de l'équipage du Milandre, aventures Cimes et engagements Raiders-scouts</p>
-		</div>
-		<div class="></div>
+		</section>
+
+		<section class="teasers">
+			<a class="teaser teaser-histoire" href="histoire.html">
+				<p>Découvrez <span class="souligne">l'histoire</span> de l'équipage du Milandre</p>
+			</a>
+			<a class="teaser teaser-accomplissements" href="décorations.html">
+				<p>Découvrez <span class="souligne">les réussites</span> de l'équipage du Milandre, aventures Cimes et engagements Raiders-scouts</p>
+			</a>
+		</section>
 	</body>
 </html>
