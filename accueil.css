@@ -92,13 +92,6 @@ h1, h2, h3 {
 	background: linear-gradient(160deg, var(--marine) 0%, var(--ocean) 70%, #2f89bd 100%);
 }
 
-.hero-fanion {
-	width: min(320px, 60vw);
-	height: auto;
-	border-radius: 12px;
-	box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-}
-
 .hero-titre {
 	font-size: clamp(3rem, 8vw, 5.5rem);
 	font-weight: 800;
@@ -132,21 +125,11 @@ h1, h2, h3 {
 	max-width: 48rem;
 	margin: 0 auto;
 	padding: 2rem 1.5rem;
-	display: grid;
-	grid-template-columns: 1.2fr 1fr;
-	align-items: center;
-	gap: 2rem;
 }
 
 .blason p {
 	font-size: 1.05rem;
-}
-
-.fanion-box img {
-	width: 100%;
-	height: auto;
-	border-radius: 12px;
-	box-shadow: 0 12px 30px rgba(13, 43, 69, 0.25);
+	text-align: center;
 }
 
 .milandre {
@@ -197,10 +180,6 @@ h1, h2, h3 {
 }
 
 @media (max-width: 720px) {
-	.blason {
-		grid-template-columns: 1fr;
-	}
-
 	.teasers {
 		grid-template-columns: 1fr;
 	}
