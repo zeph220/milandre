@@ -208,16 +208,20 @@ h1, h2, h3 {
 }
 
 .bandeau-camps {
-	background-image: linear-gradient(rgba(13, 43, 69, 0.7), rgba(29, 112, 162, 0.55));
+	background-image: linear-gradient(rgba(13, 43, 69, 0.55), rgba(29, 112, 162, 0.45)), url("france-camps.png");
+	background-size: contain;
+	background-color: #0d2644;
 }
 
 .bandeau-troupe {
-	background-image: linear-gradient(rgba(13, 43, 69, 0.75), rgba(232, 176, 75, 0.35)), url("fanion.png");
-	background-color: var(--ocean);
+	background-image: linear-gradient(rgba(13, 43, 69, 0.75), rgba(232, 176, 75, 0.35)), url("drapeau-troupe.png");
+	background-size: contain;
+	background-color: var(--marine);
 }
 
 .bandeau-scouts-europe {
-	background-image: linear-gradient(rgba(13, 43, 69, 0.6), rgba(13, 43, 69, 0.85)), url("fanion.png");
+	background-image: linear-gradient(rgba(13, 43, 69, 0.6), rgba(13, 43, 69, 0.85)), url("croix-scouts-europe.png");
+	background-size: contain;
 }
 
 .bandeau p {
