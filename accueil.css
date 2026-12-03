@@ -203,8 +203,7 @@ h1, h2, h3 {
 }
 
 .bandeau-accomplissements {
-	background-image: linear-gradient(rgba(13, 43, 69, 0.55), rgba(13, 43, 69, 0.55)), url("raider-cimes-insigne.png");
-	background-color: var(--ecume);
+	background-image: linear-gradient(160deg, #001860, #8ec6e8);
 }
 
 .bandeau-camps {
