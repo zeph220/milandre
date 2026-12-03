@@ -203,19 +203,25 @@ h1, h2, h3 {
 }
 
 .bandeau-accomplissements {
-	background-image: linear-gradient(160deg, #001860, #8ec6e8);
+	background-image: url("raider-cimes-insigne.png"), linear-gradient(160deg, #001860, #8ec6e8);
+	background-size: contain, cover;
+	background-position: center;
+	background-repeat: no-repeat;
 }
 
 .bandeau-camps {
-	background-image: linear-gradient(rgba(13, 43, 69, 0.55), rgba(29, 112, 162, 0.45)), url("france-camps.png");
-	background-size: contain;
+	background-image: linear-gradient(rgba(13, 43, 69, 0.45), rgba(29, 112, 162, 0.35)), url("france-camps.png"), url("france-camps-flou.jpg");
+	background-size: cover, contain, cover;
+	background-position: center;
+	background-repeat: no-repeat;
 	background-color: #0d2644;
 }
 
 .bandeau-troupe {
-	background-image: linear-gradient(rgba(13, 43, 69, 0.75), rgba(232, 176, 75, 0.35)), url("drapeau-troupe.png");
-	background-size: contain;
-	background-color: var(--marine);
+	background-image: url("drapeau-troupe.png"), radial-gradient(ellipse at center, #8ec6e8 0%, #4a86b8 45%, #001860 100%);
+	background-size: contain, cover;
+	background-position: center;
+	background-repeat: no-repeat;
 }
 
 .bandeau-scouts-europe {
