@@ -104,7 +104,7 @@ h1, h2, h3 {
 	gap: 1.25rem;
 	padding: 6rem 1.5rem 3rem;
 	background-color: var(--marine);
-	background-image: linear-gradient(160deg, rgba(13, 43, 69, 0.92) 0%, rgba(29, 112, 162, 0.85) 100%), url("fanion.png");
+	background-image: linear-gradient(160deg, rgba(13, 43, 69, 0.92) 0%, rgba(29, 112, 162, 0.85) 100%), url("../assets/fanion.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -239,18 +239,18 @@ h1, h2, h3 {
 }
 
 .bandeau-histoire {
-	background-image: linear-gradient(rgba(13, 43, 69, 0.55), rgba(13, 43, 69, 0.55)), url("fanion.png");
+	background-image: linear-gradient(rgba(13, 43, 69, 0.55), rgba(13, 43, 69, 0.55)), url("../assets/fanion.png");
 }
 
 .bandeau-accomplissements {
-	background-image: url("raider-cimes-insigne.png"), linear-gradient(160deg, #001860, #8ec6e8);
+	background-image: url("../assets/raider-cimes-insigne.png"), linear-gradient(160deg, #001860, #8ec6e8);
 	background-size: contain, cover;
 	background-position: center;
 	background-repeat: no-repeat;
 }
 
 .bandeau-camps {
-	background-image: linear-gradient(rgba(13, 43, 69, 0.45), rgba(29, 112, 162, 0.35)), url("france-camps.png"), url("france-camps-flou.jpg");
+	background-image: linear-gradient(rgba(13, 43, 69, 0.45), rgba(29, 112, 162, 0.35)), url("../assets/france-camps.png"), url("../assets/france-camps-flou.jpg");
 	background-size: cover, contain, cover;
 	background-position: center;
 	background-repeat: no-repeat;
@@ -258,14 +258,14 @@ h1, h2, h3 {
 }
 
 .bandeau-troupe {
-	background-image: url("drapeau-troupe.png"), radial-gradient(ellipse at center, #8ec6e8 0%, #4a86b8 45%, #001860 100%);
+	background-image: url("../assets/drapeau-troupe.png"), radial-gradient(ellipse at center, #8ec6e8 0%, #4a86b8 45%, #001860 100%);
 	background-size: contain, cover;
 	background-position: center;
 	background-repeat: no-repeat;
 }
 
 .bandeau-scouts-europe {
-	background-image: linear-gradient(rgba(13, 43, 69, 0.6), rgba(13, 43, 69, 0.85)), url("croix-scouts-europe.png");
+	background-image: linear-gradient(rgba(13, 43, 69, 0.6), rgba(13, 43, 69, 0.85)), url("../assets/croix-scouts-europe.png");
 	background-size: contain;
 }
 
@@ -316,7 +316,7 @@ h1, h2, h3 {
 	min-height: 55vh;
 	padding: 6rem 1.5rem 3rem;
 	background-color: var(--marine);
-	background-image: linear-gradient(160deg, rgba(13, 43, 69, 0.92) 0%, rgba(29, 112, 162, 0.85) 100%), url("fanion.png");
+	background-image: linear-gradient(160deg, rgba(13, 43, 69, 0.92) 0%, rgba(29, 112, 162, 0.85) 100%), url("../assets/fanion.png");
 	background-size: cover;
 	background-position: center;
 	background-repeat: no-repeat;

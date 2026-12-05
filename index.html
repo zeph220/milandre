@@ -3,20 +3,20 @@
 	<head>
 		<meta charset="utf-8">
 		<title>Milandre - Accueil</title>
-		<link rel="stylesheet" href="accueil.css">
+		<link rel="stylesheet" href="css/accueil.css">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 		<noscript>
 			<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 		</noscript>
-		<link rel="icon" href="favicon.ico" type="image/x-icon">
+		<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
 		<meta name="description" content="Bienvenue sur le site officiel de l'équipage du Milandre">
 	</head>
 	<body>
 		<header class="header">
 			<a href="index.html" class="logo" aria-label="Retour à l'accueil">
-				<img src="favicon.ico" alt="Accueil">
+				<img src="assets/favicon.ico" alt="Accueil">
 			</a>
 			<nav class="nav">
 				<a href="index.html">Accueil</a>
@@ -42,7 +42,7 @@
 				Le fanion du Milandre, accroché sur le staff depuis 2007. Un nouveau staff a été fabriqué par le CE (Chef d'Équipage = chef de patrouille chez les scouts terrestres) de l'année 2026-2027, Loys Dhellemes
 			</p>
 			<div class="fanion-box">
-				<img src="fanion.png" alt="Fanion du Milandre sur son staff" width="452" height="301">
+				<img src="assets/fanion.png" alt="Fanion du Milandre sur son staff" width="452" height="301">
 			</div>
 		</section>
 
@@ -54,7 +54,7 @@
 
 		<section class="milandre-3d">
 			<div class="box-3d">
-				<model-viewer src="requin-bleu.glb" alt="Modèle 3D d'un requin bleu, cousin du milandre" auto-rotate camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1.1"></model-viewer>
+				<model-viewer src="assets/requin-bleu.glb" alt="Modèle 3D d'un requin bleu, cousin du milandre" auto-rotate camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1.1"></model-viewer>
 				<p class="box-3d-echec" hidden>Ton navigateur n'arrive pas à afficher le modèle 3D. Vérifie que JavaScript et WebGL sont activés, puis recharge la page.</p>
 				<p class="box-3d-legende">Un requin bleu (Prionace glauca), cousin du milandre — fais-le tourner !</p>
 			</div>
@@ -82,8 +82,8 @@
 				<svg class="fleche" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
 			</a>
 		</section>
-		<script src="protection.js"></script>
-		<script type="module" src="model-viewer.min.js"></script>
+		<script src="js/protection.js"></script>
+		<script type="module" src="js/model-viewer.min.js"></script>
 		<script>
 			window.addEventListener("load", function () {
 				setTimeout(function () {
