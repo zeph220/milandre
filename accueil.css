@@ -195,6 +195,17 @@ h1, h2, h3 {
 	--progress-bar-height: 4px;
 }
 
+.box-3d-echec {
+	text-align: center;
+	font-weight: 600;
+	font-size: 0.95rem;
+	color: #ffd9d9;
+	background-color: rgba(214, 69, 69, 0.35);
+	border-radius: 10px;
+	padding: 0.75rem 1rem;
+	margin: 0.5rem 0.5rem 0;
+}
+
 .box-3d-legende {
 	text-align: center;
 	font-weight: 600;

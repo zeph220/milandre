@@ -55,6 +55,7 @@
 		<section class="milandre-3d">
 			<div class="box-3d">
 				<model-viewer src="requin-bleu.glb" alt="Modèle 3D d'un requin bleu, cousin du milandre" auto-rotate camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1.1"></model-viewer>
+				<p class="box-3d-echec" hidden>Ton navigateur n'arrive pas à afficher le modèle 3D. Vérifie que JavaScript et WebGL sont activés, puis recharge la page.</p>
 				<p class="box-3d-legende">Un requin bleu (Prionace glauca), cousin du milandre — fais-le tourner !</p>
 			</div>
 		</section>
@@ -82,6 +83,16 @@
 			</a>
 		</section>
 		<script src="protection.js"></script>
-		<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+		<script type="module" src="model-viewer.min.js"></script>
+		<script>
+			window.addEventListener("load", function () {
+				setTimeout(function () {
+					if (!customElements.get("model-viewer")) {
+						var echec = document.querySelector(".box-3d-echec");
+						if (echec) echec.hidden = false;
+					}
+				}, 4000);
+			});
+		</script>
 	</body>
 </html>
