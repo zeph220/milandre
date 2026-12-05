@@ -551,3 +551,182 @@ h1, h2, h3 {
 		margin-left: 0.5rem;
 	}
 }
+
+html {
+	scroll-behavior: smooth;
+}
+
+.page-hero-camps {
+	background-image: linear-gradient(160deg, rgba(13, 43, 69, 0.92) 0%, rgba(29, 112, 162, 0.85) 100%), url("../assets/france-camps-flou.jpg");
+}
+
+.camps {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 2rem 1.5rem 3rem;
+	display: flex;
+	flex-direction: column;
+	gap: 2.5rem;
+}
+
+.carte-aide {
+	font-size: 0.95rem;
+	font-style: italic;
+	color: rgba(31, 41, 51, 0.7);
+	margin-bottom: 1.25rem;
+}
+
+.carte-france {
+	position: relative;
+	border-radius: 10px;
+	overflow: hidden;
+}
+
+.carte-france img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.pin {
+	position: absolute;
+	width: 2.2rem;
+	height: 2.2rem;
+	transform: translate(-50%, -100%);
+	transition: transform 0.2s ease;
+}
+
+.pin svg {
+	width: 100%;
+	height: 100%;
+	filter: drop-shadow(0 3px 5px rgba(13, 43, 69, 0.45));
+}
+
+.pin path {
+	fill: var(--rouge);
+	stroke: #ffffff;
+	stroke-width: 1.2;
+}
+
+.pin circle {
+	fill: #ffffff;
+}
+
+.pin:hover, .pin:focus-visible {
+	transform: translate(-50%, -100%) scale(1.25);
+	z-index: 3;
+}
+
+.pin-apercu {
+	position: absolute;
+	bottom: calc(100% + 0.6rem);
+	left: 50%;
+	transform: translateX(-50%) translateY(0.35rem);
+	width: 11.5rem;
+	background-color: #ffffff;
+	border-radius: 10px;
+	box-shadow: 0 10px 26px rgba(13, 43, 69, 0.35);
+	padding: 0.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	text-align: center;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+	z-index: 4;
+}
+
+.pin-apercu::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	border: 0.5rem solid transparent;
+	border-top-color: #ffffff;
+}
+
+.pin:hover .pin-apercu, .pin:focus-visible .pin-apercu {
+	opacity: 1;
+	visibility: visible;
+	transform: translateX(-50%) translateY(0);
+}
+
+.apercu-photo {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	height: 4.5rem;
+	border-radius: 7px;
+	background-image: linear-gradient(160deg, var(--marine), var(--ocean));
+	color: rgba(240, 247, 250, 0.85);
+	font-size: 0.7rem;
+	font-weight: 700;
+	margin-bottom: 0.3rem;
+}
+
+.apercu-photo svg {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+.apercu-lieu {
+	font-weight: 700;
+	color: var(--marine);
+	font-size: 0.85rem;
+}
+
+.apercu-date {
+	font-size: 0.75rem;
+	color: var(--ocean);
+	font-family: "Baloo 2", sans-serif;
+	font-weight: 700;
+}
+
+.camp {
+	scroll-margin-top: 6rem;
+}
+
+.camp-photo {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	aspect-ratio: 16 / 9;
+	border-radius: 10px;
+	background-image: linear-gradient(160deg, var(--marine), var(--ocean));
+	color: rgba(240, 247, 250, 0.85);
+	font-weight: 700;
+	margin-bottom: 1.25rem;
+}
+
+.camp-photo svg {
+	width: 2.5rem;
+	height: 2.5rem;
+}
+
+.camp-infos {
+	font-weight: 700;
+	color: var(--ocean);
+	margin-bottom: 0.75rem;
+}
+
+@media (max-width: 640px) {
+	.pin {
+		width: 1.8rem;
+		height: 1.8rem;
+	}
+
+	.pin-apercu {
+		width: 9.5rem;
+	}
+
+	.apercu-photo {
+		height: 3.5rem;
+	}
+}
