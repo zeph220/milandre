@@ -261,6 +261,124 @@ h1, h2, h3 {
 	text-decoration-color: var(--or);
 }
 
+.nav a.actif {
+	color: var(--or);
+	border-bottom-color: var(--or);
+}
+
+.page-hero {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	gap: 1rem;
+	min-height: 55vh;
+	padding: 6rem 1.5rem 3rem;
+	background-color: var(--marine);
+	background-image: linear-gradient(160deg, rgba(13, 43, 69, 0.92) 0%, rgba(29, 112, 162, 0.85) 100%), url("fanion.png");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+}
+
+.page-hero .hero-titre {
+	font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+.histoire {
+	max-width: 48rem;
+	margin: 0 auto;
+	padding: 2rem 1.5rem 3rem;
+	display: flex;
+	flex-direction: column;
+	gap: 2.5rem;
+}
+
+.fiche, .etape {
+	background-color: #ffffff;
+	border-radius: 14px;
+	box-shadow: 0 10px 26px rgba(13, 43, 69, 0.14);
+	padding: 2rem 1.75rem;
+}
+
+.fiche h2, .etape h2 {
+	font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+	color: var(--marine);
+	margin-bottom: 1.25rem;
+}
+
+.etape p {
+	font-size: 1.05rem;
+}
+
+.annee {
+	display: inline-block;
+	font-family: "Baloo 2", sans-serif;
+	font-weight: 800;
+	font-size: 0.85em;
+	color: #ffffff;
+	background-color: var(--ocean);
+	border-radius: 999px;
+	padding: 0.15em 0.7em;
+	margin-right: 0.5rem;
+	vertical-align: middle;
+}
+
+.fiche-liste {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.fiche-liste div {
+	display: grid;
+	grid-template-columns: 10rem 1fr;
+	gap: 1rem;
+	padding-bottom: 0.75rem;
+	border-bottom: 1px solid rgba(13, 43, 69, 0.12);
+}
+
+.fiche-liste div:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.fiche-liste dt {
+	font-weight: 700;
+	color: var(--ocean);
+}
+
+.timeline {
+	list-style: none;
+	padding: 0;
+	display: grid;
+	gap: 0.6rem;
+}
+
+.timeline li {
+	display: flex;
+	align-items: baseline;
+	gap: 1rem;
+	padding-left: 1.25rem;
+	border-left: 3px solid var(--ocean);
+}
+
+.timeline-annee {
+	flex-shrink: 0;
+	min-width: 7.5rem;
+	font-family: "Baloo 2", sans-serif;
+	font-weight: 700;
+	color: var(--ocean);
+}
+
+.note {
+	margin-top: 1.25rem;
+	font-size: 0.9rem;
+	font-style: italic;
+	color: rgba(31, 41, 51, 0.7);
+}
+
 @media (max-width: 720px) {
 	.blason {
 		grid-template-columns: 1fr;
@@ -275,5 +393,18 @@ h1, h2, h3 {
 	.nav {
 		gap: 1rem;
 		font-size: 0.85rem;
+	}
+
+	.fiche, .etape {
+		padding: 1.5rem 1.25rem;
+	}
+
+	.fiche-liste div {
+		grid-template-columns: 1fr;
+		gap: 0.25rem;
+	}
+
+	.timeline-annee {
+		min-width: 5.5rem;
 	}
 }
