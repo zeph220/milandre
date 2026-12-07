@@ -749,3 +749,146 @@ html {
 		height: 3.5rem;
 	}
 }
+
+.banniere-rotation {
+	display: none;
+}
+
+@media (max-width: 720px) and (orientation: portrait) and (pointer: coarse) {
+	html.montre-rotation .banniere-rotation {
+		position: fixed;
+		left: 1rem;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 20;
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		background-color: rgba(13, 43, 69, 0.95);
+		color: #ffffff;
+		border-radius: 12px;
+		box-shadow: 0 10px 26px rgba(13, 43, 69, 0.4);
+		padding: 0.8rem 1rem;
+	}
+
+	html.montre-rotation .banniere-rotation svg {
+		width: 1.6rem;
+		height: 1.6rem;
+		flex-shrink: 0;
+		color: var(--or);
+	}
+
+	html.montre-rotation .banniere-rotation p {
+		font-size: 0.85rem;
+		line-height: 1.4;
+	}
+
+	html.montre-rotation .banniere-rotation button {
+		margin-left: auto;
+		background: none;
+		border: none;
+		color: rgba(255, 255, 255, 0.7);
+		font-size: 1.4rem;
+		line-height: 1;
+		cursor: pointer;
+		padding: 0.25rem;
+	}
+}
+
+.pied {
+	text-align: center;
+	padding: 1.25rem;
+	font-size: 0.85rem;
+}
+
+.pied a {
+	color: var(--marine);
+	opacity: 0.55;
+	text-decoration: none;
+}
+
+.pied a:hover {
+	opacity: 1;
+	text-decoration: underline;
+}
+
+.contact-intro {
+	margin-bottom: 1.5rem;
+}
+
+.champ {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	margin-bottom: 1.1rem;
+}
+
+.champ span {
+	font-weight: 700;
+	color: var(--ocean);
+	font-size: 0.95rem;
+}
+
+.champ input,
+.champ textarea {
+	font-family: inherit;
+	font-size: 1rem;
+	color: var(--texte);
+	background-color: #f6fafc;
+	border: 1px solid rgba(13, 43, 69, 0.25);
+	border-radius: 8px;
+	padding: 0.65rem 0.8rem;
+	outline: none;
+	resize: vertical;
+}
+
+.champ input:focus,
+.champ textarea:focus {
+	border-color: var(--ocean);
+}
+
+.bouton-contact {
+	display: inline-block;
+	font-family: "Baloo 2", sans-serif;
+	font-weight: 700;
+	font-size: 1.05rem;
+	color: #ffffff;
+	background-color: var(--ocean);
+	border: none;
+	border-radius: 999px;
+	padding: 0.65rem 1.8rem;
+	cursor: pointer;
+	transition: background-color 0.2s ease;
+}
+
+.bouton-contact:hover {
+	background-color: var(--marine);
+}
+
+.bouton-contact:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.contact-retour {
+	margin-top: 1rem;
+	font-weight: 600;
+}
+
+.contact-ok {
+	color: #1c7a3a;
+}
+
+.contact-echec {
+	color: var(--rouge);
+}
+
+.contact-direct {
+	margin-top: 1.5rem;
+	font-size: 0.95rem;
+	color: rgba(31, 41, 51, 0.75);
+}
+
+.contact-direct a {
+	color: var(--ocean);
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<title>Milandre - Contact</title>
+		<link rel="stylesheet" href="css/accueil.css">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+		<noscript>
+			<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+		</noscript>
+		<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+		<meta name="description" content="Contacter l'équipage du Milandre">
+		<meta name="robots" content="noindex, nofollow">
+	</head>
+	<body>
+		<header class="header">
+			<a href="index.html" class="logo" aria-label="Retour à l'accueil">
+				<img src="assets/favicon.ico" alt="Accueil">
+			</a>
+			<nav class="nav">
+				<a href="index.html">Accueil</a>
+				<a href="histoire.html">Histoire</a>
+				<a href="décorations.html">Accomplissements</a>
+				<a href="camps.html">Camps</a>
+				<a href="https://21emarine.vercel.app">Site du groupe</a>
+			</nav>
+			<div class="header-right"></div>
+		</header>
+
+		<section class="page-hero page-hero-camps">
+			<h1 class="hero-titre">Contact</h1>
+			<p class="hero-devise">- Sincère et ardent ! -</p>
+		</section>
+
+		<section class="camps contact">
+			<div class="fiche">
+				<h2>Écrire à <span class="souligne">l'équipage</span></h2>
+				<p class="contact-intro">Une question, une envie de rejoindre l'équipage ou simplement de dire bonjour ? Laisse-nous un message, nous te répondrons au plus vite.</p>
+				<form id="formulaire-contact">
+					<label class="champ">
+						<span>Ton prénom</span>
+						<input type="text" name="prenom" required maxlength="60">
+					</label>
+					<label class="champ">
+						<span>Ton email (pour la réponse)</span>
+						<input type="email" name="email" required maxlength="120">
+					</label>
+					<label class="champ">
+						<span>Ton message</span>
+						<textarea name="message" rows="6" required maxlength="3000"></textarea>
+					</label>
+					<button type="submit" class="bouton-contact">Envoyer le message</button>
+					<p class="contact-retour" id="contact-retour" hidden></p>
+				</form>
+				<p class="contact-direct">Tu peux aussi nous écrire directement à <a href="mailto:equipage.milandre@gmail.com">equipage.milandre@gmail.com</a></p>
+			</div>
+		</section>
+
+		<footer class="pied">
+			<a href="contact.html">Contact</a>
+		</footer>
+		<script src="js/protection.js"></script>
+		<script src="js/rotation.js"></script>
+		<script src="js/stats.js"></script>
+		<script>
+			document.getElementById("formulaire-contact").addEventListener("submit", function (e) {
+				e.preventDefault();
+				var form = e.target;
+				var retour = document.getElementById("contact-retour");
+				var bouton = form.querySelector("button");
+				bouton.disabled = true;
+				retour.hidden = true;
+				fetch("https://formsubmit.co/ajax/equipage.milandre@gmail.com", {
+					method: "POST",
+					headers: { "Content-Type": "application/json", "Accept": "application/json" },
+					body: JSON.stringify({
+						_subject: "Message depuis le site du Milandre",
+						prenom: form.prenom.value,
+						email: form.email.value,
+						message: form.message.value
+					})
+				})
+					.then(function (r) {
+						if (!r.ok) throw new Error("envoi");
+						retour.textContent = "Message bien envoyé, merci ! Nous te répondrons bientôt.";
+						retour.className = "contact-retour contact-ok";
+						retour.hidden = false;
+						form.reset();
+					})
+					.catch(function () {
+						retour.textContent = "L'envoi a échoué. Écris-nous directement à equipage.milandre@gmail.com";
+						retour.className = "contact-retour contact-echec";
+						retour.hidden = false;
+					})
+					.finally(function () {
+						bouton.disabled = false;
+					});
+			});
+		</script>
+	</body>
+</html>

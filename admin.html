@@ -78,8 +78,7 @@
 			</div>
 			<div class="deverrouille">
 				<h1>Accès accordé</h1>
-				<p>Les protections du site sont levées pour cette session. Le contenu est désormais copiable et sélectionnable.</p>
-				<a href="index.html">Retour au site</a>
+				<p>Ouverture des statistiques…</p>
 			</div>
 		</div>
 		<script>
@@ -98,6 +97,9 @@
 					sessionStorage.setItem("milandreAdmin", ADMIN_HASH);
 				} catch (e) {}
 				document.getElementById("carte").classList.add("acces");
+				setTimeout(function () {
+					location.href = "stats.html";
+				}, 600);
 			}
 
 			document.getElementById("valider").addEventListener("click", async function () {

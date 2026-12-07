@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8">
+		<title>Milandre - Statistiques</title>
+		<meta name="robots" content="noindex, nofollow">
+		<style>
+			* { margin: 0; box-sizing: border-box; }
+			body {
+				min-height: 100vh;
+				background: linear-gradient(160deg, #0d2b45 0%, #1d70a2 100%);
+				font-family: sans-serif;
+				color: #ffffff;
+				padding: 3rem 1.5rem;
+			}
+			.conteneur { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.5rem; }
+			h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+			.sous-titre { font-size: 0.9rem; opacity: 0.75; }
+			.carte {
+				background: rgba(255, 255, 255, 0.08);
+				border: 1px solid rgba(255, 255, 255, 0.15);
+				border-radius: 14px;
+				padding: 1.75rem;
+			}
+			.total { font-size: 3rem; font-weight: 800; color: #e8b04b; }
+			.carte h2 { font-size: 1.05rem; margin-bottom: 1rem; opacity: 0.9; }
+			table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+			th, td { text-align: left; padding: 0.5rem 0.25rem; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+			th { opacity: 0.65; font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+			td:nth-child(2), th:nth-child(2) { text-align: right; }
+			.visites { padding: 0; }
+			.visites li { padding: 0.4rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; list-style: none; }
+			.visites span { opacity: 0.65; margin-left: 0.5rem; font-size: 0.8rem; }
+			.actions { display: flex; gap: 1rem; justify-content: center; margin-top: 0.5rem; }
+			.actions a {
+				padding: 0.7rem 1.4rem;
+				border-radius: 8px;
+				background: #e8b04b;
+				color: #0d2b45;
+				font-weight: 700;
+				text-decoration: none;
+				font-size: 0.95rem;
+			}
+			.actions a.secondaire { background: rgba(255, 255, 255, 0.15); color: #ffffff; }
+			.erreur-firebase { color: #ff9a9a; font-size: 0.9rem; margin-top: 0.75rem; }
+			.etat { font-size: 0.9rem; opacity: 0.75; }
+		</style>
+	</head>
+	<body>
+		<div class="conteneur" id="contenu" hidden>
+			<div>
+				<h1>Statistiques du site</h1>
+				<p class="sous-titre">Données de visite collectées depuis Firebase</p>
+			</div>
+			<div class="carte">
+				<h2>Visites totales</h2>
+				<p class="total" id="total">…</p>
+			</div>
+			<div class="carte">
+				<h2>Visites par page</h2>
+				<table>
+					<thead><tr><th>Page</th><th>Visites</th></tr></thead>
+					<tbody id="pages"></tbody>
+				</table>
+			</div>
+			<div class="carte">
+				<h2>Dernières visites</h2>
+				<ul class="visites" id="recentes"></ul>
+			</div>
+			<div class="actions">
+				<a href="index.html">Retour au site</a>
+				<a href="#" id="deconnexion" class="secondaire">Reverrouiller le site</a>
+			</div>
+		</div>
+		<script src="js/stats.js"></script>
+		<script>
+			var ADMIN_HASH = "18f89800650ecdc0a518ea3baf3c8243f0f988ba05c29b2435986f6091eb250f";
+
+			var session = null;
+			try {
+				session = sessionStorage.getItem("milandreAdmin");
+			} catch (e) {}
+			if (session !== ADMIN_HASH) {
+				location.href = "admin.html";
+			} else {
+				document.getElementById("contenu").hidden = false;
+				charger();
+			}
+
+			function charger() {
+				window.milandreLireVues()
+					.then(function (donnees) {
+						afficher(donnees || {});
+					})
+					.catch(function () {
+						var total = document.getElementById("total");
+						total.textContent = "—";
+						total.insertAdjacentHTML(
+							"afterend",
+							'<p class="erreur-firebase">Impossible de lire Firebase. Vérifie l\'URL de la base dans js/stats.js et les règles de sécurité.</p>'
+						);
+					});
+			}
+
+			function afficher(donnees) {
+				var pages = donnees.pages || {};
+				var total = 0;
+				var lignes = Object.keys(pages)
+					.map(function (p) {
+						var n = typeof pages[p] === "number" ? pages[p] : 0;
+						total += n;
+						return { page: p, vues: n };
+					})
+					.sort(function (a, b) {
+						return b.vues - a.vues;
+					});
+				document.getElementById("total").textContent = String(total);
+				document.getElementById("pages").innerHTML = lignes
+					.map(function (l) {
+						return "<tr><td>" + echapper(l.page) + "</td><td>" + l.vues + "</td></tr>";
+					})
+					.join("");
+				var visites = donnees.visites || {};
+				var recentes = Object.keys(visites)
+					.map(function (k) {
+						return visites[k];
+					})
+					.filter(function (v) {
+						return v && v.date;
+					})
+					.sort(function (a, b) {
+						return a.date < b.date ? 1 : -1;
+					})
+					.slice(0, 20);
+				document.getElementById("recentes").innerHTML = recentes.length
+					? recentes
+							.map(function (v) {
+								return (
+									"<li>" +
+									echapper(v.page || "?") +
+									"<span>" +
+									new Date(v.date).toLocaleString("fr-FR") +
+									"</span></li>"
+								);
+							})
+							.join("")
+					: '<li class="etat">Aucune visite enregistrée pour le moment.</li>';
+			}
+
+			function echapper(texte) {
+				var div = document.createElement("div");
+				div.textContent = String(texte);
+				return div.innerHTML;
+			}
+
+			document.getElementById("deconnexion").addEventListener("click", function (e) {
+				e.preventDefault();
+				try {
+					sessionStorage.removeItem("milandreAdmin");
+				} catch (err) {}
+				location.href = "index.html";
+			});
+		</script>
+	</body>
+</html>
