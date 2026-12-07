@@ -1,5 +1,5 @@
 (function () {
-	var MILANDRE_DB = "https://console.firebase.google.com/u/1/project/milandre-b636d/database/milandre-b636d-default-rtdb/data/~2F";
+	var MILANDRE_DB = "https://milandre-b636d-default-rtdb.europe-west1.firebasedatabase.app";
 
 	function nomPage() {
 		var chemin = location.pathname.split("/").pop();
