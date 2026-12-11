@@ -14,28 +14,55 @@
 		return path === "" || path === "index.html";
 	}
 
-	if (!isAdmin()) {
+	var protege = !isAdmin();
+
+	function accordeAcces() {
+		protege = false;
+		try {
+			sessionStorage.setItem("milandreAdmin", ADMIN_HASH);
+		} catch (e) {}
+		document.documentElement.classList.remove("protege");
+	}
+
+	async function sha256(texte) {
+		var donnees = new TextEncoder().encode(texte);
+		var empreinte = await crypto.subtle.digest("SHA-256", donnees);
+		return Array.from(new Uint8Array(empreinte))
+			.map(function (o) { return o.toString(16).padStart(2, "0"); })
+			.join("");
+	}
+
+	if (protege) {
 		document.documentElement.classList.add("protege");
 
 		document.addEventListener("contextmenu", function (e) {
-			e.preventDefault();
+			if (protege) {
+				e.preventDefault();
+			}
 		});
 
 		document.addEventListener("copy", function (e) {
-			e.preventDefault();
+			if (protege) {
+				e.preventDefault();
+			}
 		});
 
 		document.addEventListener("cut", function (e) {
-			e.preventDefault();
+			if (protege) {
+				e.preventDefault();
+			}
 		});
 
 		document.addEventListener("dragstart", function (e) {
-			if (e.target.tagName === "IMG") {
+			if (protege && e.target.tagName === "IMG") {
 				e.preventDefault();
 			}
 		});
 
 		document.addEventListener("keydown", function (e) {
+			if (!protege) {
+				return;
+			}
 			var key = (e.key || "").toLowerCase();
 			if (key === "f12") {
 				e.preventDefault();
@@ -58,10 +85,20 @@
 				e.preventDefault();
 			}
 		});
-		logo.addEventListener("dblclick", function (e) {
+		logo.addEventListener("dblclick", async function (e) {
 			e.preventDefault();
 			e.stopPropagation();
-			location.href = "admin.html";
+			var mdp = window.prompt("Mot de passe :");
+			if (mdp === null) {
+				return;
+			}
+			var empreinte = await sha256(mdp);
+			if (empreinte === ADMIN_HASH) {
+				accordeAcces();
+				window.alert("Accès administrateur accordé.");
+			} else {
+				window.alert("Mot de passe incorrect.");
+			}
 		});
 	}
 })();
